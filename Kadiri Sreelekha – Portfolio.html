@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kadiri Sreelekha – Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Kadiri Sreelekha, a B.Tech Electronics and Communication Engineering student. Shows her education, skills, a mini game project, certification and contact details. Clean, light layout with a green circuit-trace accent. Also known as a student resume website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000000; --surface:#0D0D10; --ink:#FFFFFF; --muted:#A1A1AA; --line:#2A2A31;
+  --accent:#FFFFFF; --accent-ink:#000000; --copper:#22D3EE; --glow:rgba(34,211,238,.45);
+  color-scheme:dark;
+  --display:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body)}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--copper);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+nav{display:flex;gap:22px;flex-wrap:wrap;padding:22px 0;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero{padding:56px 0 72px;position:relative}
+.hero .role{font-size:18px;color:var(--muted);margin:0 0 14px}
+h1{font:700 clamp(40px,7vw,72px)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 22px}
+.hero p.lead{max-width:60ch;font-size:19px;margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:500;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn{transition:box-shadow .25s,border-color .25s,color .25s,background .25s}
+.btn.primary:hover{box-shadow:0 0 28px var(--glow);background:var(--copper);border-color:var(--copper)}
+.btn.ghost:hover{border-color:var(--copper);color:var(--copper);box-shadow:0 0 22px var(--glow)}
+h1{background:linear-gradient(90deg,#FFFFFF 35%,var(--copper));-webkit-background-clip:text;background-clip:text;color:transparent}
+.box,.chips li{transition:border-color .25s,box-shadow .25s}
+.box:hover,.chips li:hover{border-color:var(--copper);box-shadow:0 0 22px var(--glow)}
+.tl li::before{box-shadow:0 0 12px var(--glow)}
+.trace path{filter:drop-shadow(0 0 4px var(--glow))}
+nav a:hover{text-shadow:0 0 12px var(--glow)}
+.trace{display:block;width:100%;height:36px;margin-top:56px}
+.trace path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease-out .2s forwards}
+.trace circle{fill:var(--copper)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.trace path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+.hero-grid{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center}
+.photo{width:100%;aspect-ratio:4/5;border-radius:16px;border:2px solid var(--copper);box-shadow:0 0 32px var(--glow);background:var(--surface);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:15px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo svg{width:64px;height:64px;stroke:var(--copper);fill:none;stroke-width:1.6}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr;gap:32px}.photo{order:-1;max-width:220px}}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:700 30px/1.2 var(--display);margin:0 0 28px;letter-spacing:-.01em}
+h3{font:500 20px/1.3 var(--display);margin:0 0 6px}
+.muted{color:var(--muted)}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px solid var(--accent)}
+.tl li{position:relative;padding:0 0 30px 12px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-35px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--copper);border:3px solid var(--bg)}
+.tl .when{font-size:15px;color:var(--muted)}
+.tl .score{display:inline-block;margin-top:8px;padding:2px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:15px}
+
+/* skills */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.box h3{font-size:17px;color:var(--accent);margin-bottom:10px}
+.box ul{margin:0;padding-left:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.chips li{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:16px}
+
+/* project */
+.project{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:28px}
+.project dl{margin:18px 0 0;display:grid;grid-template-columns:130px 1fr;gap:10px 18px}
+.project dt{color:var(--muted)}
+.project dd{margin:0}
+@media (max-width:560px){.project dl{grid-template-columns:1fr;gap:2px}.project dd{margin-bottom:12px}}
+
+/* contact */
+.contact a{display:block;margin-bottom:8px;font-size:19px}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Sections">
+    <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#project">Project</a><a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-grid">
+    <div class="hero-text">
+    <p class="role">B.Tech student, Electronics and Communication Engineering</p>
+    <h1>Kadiri Sreelekha</h1>
+    <p class="lead">I’m an ECE undergraduate building my skills in Python and electronics, and I’m looking for internship and placement opportunities where I can learn by doing.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:kadirisreelekha9491@gmail.com">Email me</a>
+      <a class="btn ghost" href="#project">See my project</a>
+    </div>
+    </div>
+    <!-- PHOTO SLOT: replace everything inside this div with <img src="..." alt="Kadiri Sreelekha"> -->
+    <div class="photo" role="img" aria-label="Photo placeholder for Kadiri Sreelekha">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="11"/><path d="M10 56c2-12 11-18 22-18s20 6 22 18"/></svg>
+      <span>Your photo goes here</span>
+    </div>
+    </div>
+    <svg class="trace" viewBox="0 0 900 36" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 18 H200 L222 6 H420 L442 30 H640 L662 18 H880"/>
+      <circle cx="890" cy="18" r="6"/>
+    </svg>
+  </header>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p style="max-width:62ch;margin:0">I’m a motivated B.Tech undergraduate seeking internship and placement opportunities. I want to apply my technical knowledge, improve my programming skills, gain practical experience, and contribute to an organization’s growth.</p>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="tl">
+      <li>
+        <span class="when">2025 – 2029</span>
+        <h3>B.Tech, Electronics and Communication Engineering</h3>
+        <div class="muted">Gouthami Institute of Technology and Management for Women</div>
+        <span class="score">CGPA 7.16 (1st year)</span>
+      </li>
+      <li>
+        <span class="when">2023 – 2025</span>
+        <h3>Intermediate, MPC</h3>
+        <div class="muted">Sri Rajeswari Junior College (SR)</div>
+        <span class="score">79.2%</span>
+      </li>
+      <li>
+        <span class="when">2022 – 2023</span>
+        <h3>SSC</h3>
+        <div class="muted">K.G.B.V High School</div>
+        <span class="score">49.2%</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="box"><h3>Programming</h3><ul><li>Python</li></ul></div>
+      <div class="box"><h3>Core subjects</h3><ul><li>Digital Electronics</li><li>Electronic Devices and Circuits</li></ul></div>
+      <div class="box"><h3>Tools and platforms</h3><ul><li>Antigravity</li><li>Replit</li></ul></div>
+    </div>
+    <h3 style="margin:36px 0 14px">Soft skills</h3>
+    <ul class="chips">
+      <li>Communication</li><li>Teamwork</li><li>Problem-solving</li><li>Time management</li><li>Adaptability</li>
+    </ul>
+  </section>
+
+  <section id="project">
+    <h2>Academic project</h2>
+    <article class="project">
+      <h3>Mini Game Development</h3>
+      <p class="muted" style="margin:0">A simple interactive game built as an academic project.</p>
+      <dl>
+        <dt>Built with</dt><dd>Replit</dd>
+        <dt>Goal</dt><dd>Improve programming knowledge and logical thinking through game development.</dd>
+      </dl>
+    </article>
+
+    <h3 style="margin:40px 0 10px">Certification</h3>
+    <div class="box" style="max-width:420px">Smart India Hackathon</div>
+  </section>
+
+  <section id="contact">
+    <h2>Get in touch</h2>
+    <p style="margin:0 0 20px;max-width:56ch">I’m open to internships and placement opportunities. The best way to reach me is by email or phone.</p>
+    <div class="contact">
+      <a href="mailto:kadirisreelekha9491@gmail.com">kadirisreelekha9491@gmail.com</a>
+      <a href="tel:+919491989144">+91 94919 89144</a>
+      <span class="muted">Kuraganipalli, Narpala Mandal, Anantapur District, Andhra Pradesh</span>
+    </div>
+    <p class="muted" style="margin:20px 0 0">Languages: English, Telugu</p>
+  </section>
+
+  <footer>© 2026 Kadiri Sreelekha</footer>
+</div>
+</body>
+</html>
